@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Moving Day Verdict — DIY Truck vs Pro Movers vs Pod</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png">
+<style>
+:root{--bg:#131313;--surface:#1C1C1C;--text:#FAF7EE;--accent:#B49A5B;--iron:#3A3A3E;--muted:#B9B4A4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 60px}
+.eyebrow{letter-spacing:.25em;text-transform:uppercase;color:var(--accent);font-size:12px;text-align:center}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.05;text-align:center;margin:10px 0 6px;font-weight:700}
+.sub{text-align:center;color:var(--muted);font-style:italic;max-width:640px;margin:0 auto 8px}
+.rivets{text-align:center;color:var(--accent);letter-spacing:.6em;margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--iron);padding:20px;margin:16px 0}
+h2{font-size:22px;margin:0 0 12px;border-bottom:2px solid var(--accent);padding-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block}
+input{width:100%;background:#111;border:1px solid var(--iron);color:var(--text);padding:10px;font-size:17px;font-family:inherit;margin-top:4px}
+button{background:var(--text);color:#131313;border:none;padding:12px 20px;font-family:inherit;font-size:16px;cursor:pointer;font-weight:700}
+button.gold{background:var(--accent);color:#131313}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--iron)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.hero{text-align:center;padding:28px 20px}
+.seal{display:inline-block;border:3px double var(--accent);border-radius:50%;width:170px;height:170px;line-height:1.2;padding-top:52px;font-size:19px;font-weight:700;color:var(--accent);transform:rotate(-6deg)}
+.bignum{font-size:clamp(30px,6vw,48px);color:var(--accent);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid var(--iron);padding:7px 6px;text-align:right}
+td:first-child,th:first-child{text-align:left}
+.win{color:var(--accent);font-weight:700}
+.bar{display:flex;height:22px;border:1px solid var(--iron);margin:8px 0}
+.bar div{height:100%}
+.small{font-size:13px;color:var(--muted)}
+textarea{width:100%;background:#111;color:var(--text);border:1px solid var(--iron);padding:10px;font-family:inherit;min-height:110px}
+</style></head><body><div class="wrap">
+<div class="eyebrow">The Bull Brew · Daily Tool № 73</div>
+<h1>The Moving Day Verdict</h1>
+<p class="sub">Rent the truck, hire the crew, or book the pod? Price all three honestly — your hours and your breakage risk included — and get one verdict.</p>
+<div class="rivets">· · · · ·</div>
+
+<div class="card"><h2>Presets</h2><div class="presets">
+<button class="ghost" onclick="preset(0)">Studio Across Town</button>
+<button class="ghost" onclick="preset(1)">3-Bed House, 40 Miles</button>
+<button class="ghost" onclick="preset(2)">Cross-State, 600 Miles</button>
+<button class="ghost" onclick="preset(3)">Downsize, Flexible Dates</button>
+</div></div>
+
+<div class="card"><h2>The Move</h2><div class="grid">
+<label>Distance (miles)<input id="dist" type="number" value="40"></label>
+<label>Your time value ($/hr)<input id="rate" type="number" value="35"></label>
+<label>DIY hours — load, drive, unload<input id="diyHrs" type="number" value="14"></label>
+<label>Chance something breaks, DIY (%)<input id="dmgPct" type="number" value="12"></label>
+<label>Cost if it breaks ($)<input id="dmgCost" type="number" value="1200"></label>
+<label>Pro-mover damage chance after insurance (%)<input id="proDmgPct" type="number" value="3"></label>
+</div></div>
+
+<div class="card"><h2>Road A — Rent the Truck (DIY)</h2><div class="grid">
+<label>Truck rental ($)<input id="truck" type="number" value="180"></label>
+<label>Fuel &amp; mileage fees ($)<input id="fuel" type="number" value="140"></label>
+<label>Boxes, tape, blankets ($)<input id="supplies" type="number" value="160"></label>
+<label>Paid help / pizza &amp; beer ($)<input id="help" type="number" value="120"></label>
+</div></div>
+
+<div class="card"><h2>Road B — Hire the Crew</h2><div class="grid">
+<label>Movers' quote ($)<input id="proQuote" type="number" value="1450"></label>
+<label>Tip (%)<input id="tipPct" type="number" value="15"></label>
+<label>Your hours supervising<input id="proHrs" type="number" value="3"></label>
+<label>Packing service add-on ($)<input id="pack" type="number" value="0"></label>
+</div></div>
+
+<div class="card"><h2>Road C — Book the Pod</h2><div class="grid">
+<label>Container quote — delivery + transport ($)<input id="podQuote" type="number" value="980"></label>
+<label>Storage months<input id="storMo" type="number" value="1"></label>
+<label>Storage per month ($)<input id="storFee" type="number" value="189"></label>
+<label>Your loading hours (unhurried)<input id="podHrs" type="number" value="8"></label>
+</div></div>
+
+<div class="card hero"><div class="seal" id="seal">—</div>
+<p class="bignum" id="headline">—</p><p id="verdictText">—</p>
+<p class="small" id="breakeven">—</p></div>
+
+<div class="card"><h2>The Honest Ledger</h2><table id="ledger"></table>
+<p class="small">Damage is priced as expected value: chance × cost. Pros carry insurance, so their breakage exposure is cut — but never to zero. Your hours are real money. A "free" Saturday spent hauling a couch is not free.</p>
+<div class="bar" id="bar"></div><p class="small" id="barLabel"></p></div>
+
+<div class="card"><h2>What Is Your Time Worth? — Sensitivity</h2><table id="sens"></table>
+<p class="small">The winner at each value of your time. The moment your hours get expensive, the truck stops being cheap.</p></div>
+
+<div class="card"><h2>Save &amp; Share</h2>
+<div class="presets"><button class="gold" onclick="saveCase()">Save This Case</button>
+<button class="ghost" onclick="copySummary()">Copy Summary</button></div>
+<p class="small" id="savedList"></p>
+<textarea id="summary" readonly></textarea></div>
+
+<p class="small" style="text-align:center">Estimates only — get binding quotes before you book. Quotes vary hard by date; end-of-month and weekends cost more on every road.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const PRESETS=[
+{dist:8,rate:30,diyHrs:8,dmgPct:10,dmgCost:800,proDmgPct:3,truck:90,fuel:40,supplies:90,help:60,proQuote:650,tipPct:15,proHrs:2,pack:0,podQuote:520,storMo:0,storFee:189,podHrs:5},
+{dist:40,rate:35,diyHrs:14,dmgPct:12,dmgCost:1200,proDmgPct:3,truck:180,fuel:140,supplies:160,help:120,proQuote:1450,tipPct:15,proHrs:3,pack:0,podQuote:980,storMo:1,storFee:189,podHrs:8},
+{dist:600,rate:40,diyHrs:22,dmgPct:18,dmgCost:1800,proDmgPct:4,truck:950,fuel:520,supplies:220,help:150,proQuote:4200,tipPct:15,proHrs:4,pack:600,podQuote:2600,storMo:1,storFee:229,podHrs:10},
+{dist:25,rate:25,diyHrs:12,dmgPct:8,dmgCost:900,proDmgPct:2,truck:150,fuel:80,supplies:120,help:0,proQuote:1100,tipPct:10,proHrs:3,pack:0,podQuote:760,storMo:2,storFee:169,podHrs:9}];
+const FIELDS=['dist','rate','diyHrs','dmgPct','dmgCost','proDmgPct','truck','fuel','supplies','help','proQuote','tipPct','proHrs','pack','podQuote','storMo','storFee','podHrs'];
+function preset(i){const p=PRESETS[i];FIELDS.forEach(f=>$(f).value=p[f]);calc();}
+function v(f){return parseFloat($(f).value)||0;}
+function roads(rate){
+ const diyCash=v('truck')+v('fuel')+v('supplies')+v('help');
+ const diyDmg=v('dmgPct')/100*v('dmgCost');
+ const diy=diyCash+v('diyHrs')*rate+diyDmg;
+ const pro=v('proQuote')*(1+v('tipPct')/100)+v('pack')+v('proHrs')*rate+v('proDmgPct')/100*v('dmgCost');
+ const pod=v('podQuote')+v('storMo')*v('storFee')+v('podHrs')*rate+v('dmgPct')/100*v('dmgCost')*0.7;
+ return{diy,pro,pod,diyCash,diyDmg};
+}
+function winner(r){const a=[['DIY TRUCK',r.diy],['PRO MOVERS',r.pro],['POD',r.pod]].sort((x,y)=>x[1]-y[1]);return a;}
+function calc(){
+ const rate=v('rate'),r=roads(rate),w=winner(r);
+ const best=w[0],second=w[1],gap=second[1]-best[1];
+ let seal,txt;
+ if(gap<=150){seal='CLOSE CALL';txt='All roads land within '+money(gap)+' of each other. Decide on your back, your schedule, and your tolerance for chaos — not the spreadsheet.';}
+ else if(best[0]==='DIY TRUCK'){seal='RENT THE TRUCK';txt='Doing it yourself wins by '+money(gap)+' — even after pricing your '+v('diyHrs')+' hours and the breakage risk. Keep the savings, feed your helpers well.';}
+ else if(best[0]==='PRO MOVERS'){seal='HIRE THE CREW';txt='The crew wins by '+money(gap)+' once your time is priced honestly. The truck only looked cheap because it billed your Saturday at $0.';}
+ else{seal='BOOK THE POD';txt='The pod wins by '+money(gap)+'. Load it on your own schedule, let them haul it, and skip the one-day moving-day panic entirely.';}
+ $('seal').textContent=seal;
+ $('headline').textContent=best[0]+' — '+money(best[1])+' true cost';
+ $('verdictText').textContent=txt;
+ // break-even hourly rate: DIY vs best alternative
+ const alt=Math.min(r.pro,r.pod);
+ const be=(alt-r.diyCash-r.diyDmg)/Math.max(v('diyHrs'),0.01);
+ $('breakeven').textContent=be>0?('Break-even time value: DIY wins while your time is worth under '+money(be)+'/hr. Above that, the alternative takes it.'):'DIY loses even if your time were free — the cash costs alone sink it.';
+ const rows=[['Rent the Truck (DIY)',r.diy],['Hire the Crew',r.pro],['Book the Pod',r.pod]];
+ $('ledger').innerHTML='<tr><th>Road</th><th>True Cost</th><th>vs Best</th></tr>'+rows.map(x=>'<tr'+(x[0].startsWith(best[0]==='DIY TRUCK'?'Rent':best[0]==='PRO MOVERS'?'Hire':'Book')?' class="win"':'')+'><td>'+x[0]+'</td><td>'+money(x[1])+'</td><td>'+(x[1]-best[1]===0?'—':'+'+money(x[1]-best[1]))+'</td></tr>').join('');
+ const tot=r.diy+r.pro+r.pod;
+ $('bar').innerHTML='<div style="width:'+(r.diy/tot*100)+'%;background:#B49A5B"></div><div style="width:'+(r.pro/tot*100)+'%;background:#3A3A3E"></div><div style="width:'+(r.pod/tot*100)+'%;background:#FAF7EE"></div>';
+ $('barLabel').textContent='Share of combined cost — gold: DIY · iron: Pros · ivory: Pod';
+ let s='<tr><th>Your time worth</th><th>Winner</th><th>Winning cost</th></tr>';
+ [0,15,25,35,50,75,100].forEach(rt=>{const rr=roads(rt),ww=winner(rr);s+='<tr'+(rt===rate?' class="win"':'')+'><td>'+money(rt)+'/hr</td><td>'+ww[0][0]+'</td><td>'+money(ww[0][1])+'</td></tr>';});
+ $('sens').innerHTML=s;
+ $('summary').value='THE MOVING DAY VERDICT\nDistance: '+v('dist')+' mi · Time value: '+money(rate)+'/hr\nDIY Truck: '+money(r.diy)+' · Pro Movers: '+money(r.pro)+' · Pod: '+money(r.pod)+'\nVerdict: '+seal+' — '+best[0]+' at '+money(best[1])+', beating the next road by '+money(gap)+'.';
+ renderSaved();
+}
+function saveCase(){const cases=JSON.parse(localStorage.getItem('mdv')||'[]');const o={};FIELDS.forEach(f=>o[f]=v(f));o.when=new Date().toLocaleDateString();cases.push(o);localStorage.setItem('mdv',JSON.stringify(cases));renderSaved();}
+function renderSaved(){const cases=JSON.parse(localStorage.getItem('mdv')||'[]');$('savedList').textContent=cases.length?cases.length+' saved case(s): '+cases.map((c,i)=>'#'+(i+1)+' ('+c.when+', '+c.dist+' mi)').join(' · '):'No saved cases yet.';}
+function copySummary(){$('summary').select();document.execCommand('copy');}
+FIELDS.forEach(f=>$(f).addEventListener('input',calc));
+calc();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
